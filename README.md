@@ -12,6 +12,16 @@ You need a [Meta app](https://developers.facebook.com/apps/) with one of these l
 | Facebook Login | `facebook` | Required | |
 | Instagram Login | `instagram` | Not required | No account discovery, hashtags or media deletion. The token is refreshed automatically |
 
+The tools need these permissions. `login` requests them with `facebook` and `instagram`. With `unified`, select them in the login configuration. An existing access token must already have them.
+
+| | Facebook Login, Unified Login | Instagram Login |
+|---|---|---|
+| Account and media | `instagram_basic`, `pages_show_list`, `pages_read_engagement` | `instagram_business_basic` |
+| Comments | `instagram_manage_comments` | `instagram_business_manage_comments` |
+| Insights | `instagram_manage_insights` | `instagram_business_manage_insights` |
+| Publishing | `instagram_content_publish` | `instagram_business_content_publish` |
+| `delete_media` | `instagram_manage_contents` | Not available |
+
 ### Option 1: log in
 
 Add `https://localhost/` to the valid OAuth redirect URIs of the app, then:
