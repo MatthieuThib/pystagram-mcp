@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pystagram-mcp"
+version = "0.1.0"
+authors = [
+  { name="Matthieu THIBAUT", email="matthieu_thibaut@icloud.com" },
+]
+description = "MCP server for Instagram professional accounts, built on pystagram"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.14"
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.14",
+    "Typing :: Typed",
+    "Operating System :: OS Independent",
+    "Natural Language :: English",
+]
+keywords = ["mcp", "model-context-protocol", "instagram", "instagram-api", "graph-api", "pystagram"]
+dependencies = [
+    "mcp>=2.4,<3",
+    "pystagram>=2.0.1,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ty>=1.5.0",
+]
+test = [
+    "pytest",
+]
+
+[project.scripts]
+pystagram-mcp = "pystagram_mcp.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/MatthieuThib/pystagram-mcp"
+Source = "https://github.com/MatthieuThib/pystagram-mcp"
+Issues = "https://github.com/MatthieuThib/pystagram-mcp/issues"
+
+[tool.hatch.build.targets.sdist]
+include = ["/pystagram_mcp", "/tests"]
+
+[tool.ty.environment]
+python-version = "3.14"
+
+[tool.ty.src]
+include = ["pystagram_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
