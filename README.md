@@ -1,5 +1,7 @@
 # pystagram-mcp
 
+<!-- mcp-name: io.github.MatthieuThib/pystagram-mcp -->
+
 MCP server giving an assistant such as Claude access to **your** Instagram professional account (Business or Creator). It runs on your computer, and is built on [pystagram](https://github.com/MatthieuThib/pystagram).
 
 ## Get access to your account

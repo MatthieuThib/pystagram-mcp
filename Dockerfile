@@ -20,6 +20,8 @@ RUN case "$TARGETARCH" in \
 
 FROM python:3.14-slim
 
+LABEL io.modelcontextprotocol.server.name="io.github.MatthieuThib/pystagram-mcp"
+
 COPY --from=build /install /app
 RUN useradd --uid 1000 --create-home app && install -d -o app -g app -m 700 /config
 

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.MatthieuThib/pystagram-mcp",
+  "title": "Instagram",
+  "description": "Manage your own Instagram professional account: publish, moderate comments, read insights.",
+  "repository": {
+    "url": "https://github.com/MatthieuThib/pystagram-mcp",
+    "source": "github"
+  },
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "pystagram-mcp",
+      "version": "0.1.1",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "PYSTAGRAM_ACCESS_TOKEN",
+          "description": "Access token of your Instagram professional account. Optional if you ran `pystagram-mcp login`",
+          "isSecret": true
+        },
+        {
+          "name": "PYSTAGRAM_HOST",
+          "description": "Where the token comes from: facebook (Facebook Login, Unified Login) or instagram (Instagram Login)",
+          "choices": ["facebook", "instagram"]
+        },
+        {
+          "name": "PYSTAGRAM_READ_ONLY",
+          "description": "true to leave out the tools which publish, comment and delete",
+          "choices": ["true", "false"],
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "registryType": "oci",
+      "identifier": "docker.io/matthieuthib/pystagram-mcp:0.1.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "PYSTAGRAM_ACCESS_TOKEN",
+          "description": "Access token of your Instagram professional account",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "PYSTAGRAM_HOST",
+          "description": "Where the token comes from: facebook (Facebook Login, Unified Login) or instagram (Instagram Login)",
+          "isRequired": true,
+          "choices": ["facebook", "instagram"]
+        },
+        {
+          "name": "PYSTAGRAM_READ_ONLY",
+          "description": "true to leave out the tools which publish, comment and delete",
+          "choices": ["true", "false"],
+          "default": "false"
+        }
+      ]
+    }
+  ]
+}
